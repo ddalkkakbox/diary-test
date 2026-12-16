@@ -16,6 +16,7 @@ main{max-width:520px;margin:auto;padding:22px max(16px,5vw) 48px;display:flex;fl
 h1{font:400 clamp(30px,8vw,40px)/1.1 "Black Han Sans",sans-serif;margin:8px 0 0}
 p{margin:0;color:#a8a8a0}
 .me{background:#E2FF5A;color:#121212;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
 .me p{color:#121212}
 .me b{font:400 24px/1.2 "Black Han Sans",sans-serif}
 a.dl{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font-weight:700;text-decoration:none;background:#121212;color:#E2FF5A}
@@ -50,7 +51,6 @@ const D=[['event','01','🎪 행사 일정 빼곡파','먼슬리 다이어리'],
 const pv=d=>'<div class="pv"><figure><img src="thumbs/'+d[0]+'_c.jpg" alt="'+d[3]+' 표지" loading="lazy"><figcaption>표지</figcaption></figure><figure><img src="thumbs/'+d[0]+'_p.jpg" alt="'+d[3]+' 속지 예시" loading="lazy"><figcaption>속지 예시</figcaption></figure></div>';
 const file=d=>'pdf/ddalkkak_'+d[1]+'_'+d[0]+'.pdf';
 let mine=null;try{mine=localStorage.getItem('dk-diary')}catch(e){}
-if(location.hash.length>1)mine=location.hash.slice(1);
 const m=D.find(d=>d[0]===mine);
 if(m){const me=document.getElementById('me');me.hidden=false;
   const p=document.createElement('p');p.textContent='내 테스트 결과';
