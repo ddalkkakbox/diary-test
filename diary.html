@@ -19,9 +19,16 @@ p{margin:0;color:#a8a8a0}
 .me p{color:#121212}
 .me b{font:400 24px/1.2 "Black Han Sans",sans-serif}
 a.dl{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font-weight:700;text-decoration:none;background:#121212;color:#E2FF5A}
-.list{display:grid;gap:8px}
-.list a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d1d1b;border:1px solid #33332f;border-radius:12px;padding:12px 14px;color:#f4f4ee;text-decoration:none;min-height:48px}
-.list a span{color:#E2FF5A;font-size:14px;flex:none}
+.list{display:grid;gap:10px}
+.list a{display:flex;flex-direction:column;gap:10px;background:#1d1d1b;border:1px solid #33332f;border-radius:14px;padding:12px;color:#f4f4ee;text-decoration:none}
+.list .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.list .row small{display:block;font-weight:400;color:#a8a8a0;font-size:13px}
+.list .row span{color:#E2FF5A;font-size:14px;flex:none}
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pv img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:#2a2a27}
+.pv figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.pv figcaption{font-size:12px;color:#8a8a82;text-align:center}
+.me .pv figcaption{color:#3a3a2e}
 .how{background:#1d1d1b;border-radius:14px;padding:14px 16px;font-size:15px;color:#c9c9c0}
 .how ol{margin:6px 0 0;padding-left:20px}
 </style>
@@ -40,6 +47,7 @@ a.dl{display:flex;align-items:center;justify-content:center;min-height:54px;bord
 <script>
 {
 const D=[['event','01','🎪 행사 일정 빼곡파','먼슬리 다이어리'],['ticket','02','🎟️ 티켓 영수증 붙이기파','붙이는 기록장'],['line','03','✍️ 하루 한 줄파','하루 한 줄 다이어리'],['money','04','💸 가계부 겸용파','가계부 다이어리'],['review','05','🎬 취향 리뷰 기록파','취향 리뷰 노트'],['phone','06','📱 폰 캘린더 의존파','디지털 플래너'],['binder','07','🎨 속지 갈아끼우기파','데코 리필 속지'],['night','08','🌙 새벽 감성 장문파','새벽 일기장'],['routine','09','✅ 체크리스트 루틴파','습관 트래커'],['time','10','⏰ 시간 쪼개기 타임테이블파','타임 플래너'],['swap','11','💌 친구랑 교환일기파','교환일기 노트'],['jan','12','🔥 1월에만 열심파','분기 다이어리']];
+const pv=d=>'<div class="pv"><figure><img src="thumbs/'+d[0]+'_c.jpg" alt="'+d[3]+' 표지" loading="lazy"><figcaption>표지</figcaption></figure><figure><img src="thumbs/'+d[0]+'_p.jpg" alt="'+d[3]+' 속지 예시" loading="lazy"><figcaption>속지 예시</figcaption></figure></div>';
 const file=d=>'pdf/ddalkkak_'+d[1]+'_'+d[0]+'.pdf';
 let mine=null;try{mine=localStorage.getItem('dk-diary')}catch(e){}
 if(location.hash.length>1)mine=location.hash.slice(1);
@@ -48,8 +56,8 @@ if(m){const me=document.getElementById('me');me.hidden=false;
   const p=document.createElement('p');p.textContent='내 테스트 결과';
   const b=document.createElement('b');b.textContent=m[2];
   const a=document.createElement('a');a.className='dl';a.href=file(m);a.textContent=m[3]+' PDF 받기';
-  me.append(p,b,a);document.getElementById('lead').textContent='다른 유형 속지도 받을 수 있어요.'}
-document.getElementById('list').innerHTML=D.filter(d=>d!==m).map(d=>'<a href="'+file(d)+'">'+d[2]+'<span>PDF 받기</span></a>').join('');
+  const v=document.createElement('div');v.innerHTML=pv(m);me.append(p,b,v.firstChild,a);document.getElementById('lead').textContent='다른 유형 속지도 받을 수 있어요.'}
+document.getElementById('list').innerHTML=D.filter(d=>d!==m).map(d=>'<a href="'+file(d)+'"><div class="row"><div>'+d[2]+'<small>'+d[3]+'</small></div><span>PDF 받기</span></div>'+pv(d)+'</a>').join('');
 }
 </script>
 </body>
